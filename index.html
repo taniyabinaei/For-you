@@ -25,13 +25,13 @@
   }
   #bigHeart {
     position:relative;
-    width: min(78vw, 320px);
-    height: min(65vw, 270px);
+    width: min(82vw, 340px);
+    height: min(75vw, 310px);
     margin: 0 0 18px 0;
   }
   .heart {
     position:absolute;
-    font-size: clamp(26px, 7vw, 32px);
+    font-size: clamp(24px, 6.5vw, 30px);
     cursor:pointer;
     transition: transform 0.3s;
     user-select:none; text-align:center;
@@ -64,7 +64,8 @@
     "Don't let us become distant again",
     "I want your hug",
     "Let's make up",
-    "Waiting for your message after seeing this"
+    "Waiting for your message after seeing this",
+    "If you don't reply, I'll think you don't care about me"
   ];
 
   const colors = [
@@ -75,17 +76,18 @@
     {c:'#ff4500', g:'#ff4500'}
   ];
 
-  const positions = [
-    {x:50, y:8},
-    {x:22, y:22},
-    {x:78, y:22},
-    {x:10, y:48},
-    {x:90, y:48},
-    {x:28, y:72},
-    {x:72, y:72},
-    {x:50, y:95},
-    {x:50, y:48}
-  ];
+  // 10 points along a real heart curve, spaced out more
+  const N = 10;
+  const positions = [];
+  for (let i = 0; i < N; i++) {
+    const t = (i / N) * Math.PI * 2;
+    const x = 16 * Math.pow(Math.sin(t), 3);
+    const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+    // scale a bit smaller to open up gaps between hearts
+    const px = 50 + (x / 20) * 42;
+    const py = 50 - (y / 20) * 42;
+    positions.push({x: px, y: py});
+  }
 
   let idx = 0;
   const box = document.getElementById('bigHeart');
